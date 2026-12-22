@@ -137,7 +137,7 @@ class AIAnalyzerService:
         openai_model: str = "gpt-4o-mini",
         openai_transcribe_model: str = "whisper-1",
         gemini_api_key: str | None = None,
-        gemini_model: str = "gemini-4-hydrogen",
+        gemini_model: str = "gemini-3.5-flash-lite",
         openai_client: Any | None = None,
         gemini_client: Any | None = None,
     ) -> None:
@@ -153,14 +153,7 @@ class AIAnalyzerService:
         self._provider: ProviderName | None = None
 
         wanted = provider.lower().strip()
-        if wanted == "openai" or (wanted == "auto" and (openai_client is not None or clean_openai)):
-            if self._openai_client is None and clean_openai:
-                from openai import AsyncOpenAI
-
-                self._openai_client = AsyncOpenAI(api_key=clean_openai)
-            if self._openai_client is not None:
-                self._provider = "openai"
-        elif wanted == "gemini" or (wanted == "auto" and (gemini_client is not None or clean_gemini)):
+        if wanted == "gemini" or (wanted == "auto" and (gemini_client is not None or clean_gemini)):
             if self._gemini_client is None and clean_gemini:
                 from google import genai
 
@@ -170,6 +163,13 @@ class AIAnalyzerService:
                 )
             if self._gemini_client is not None:
                 self._provider = "gemini"
+        elif wanted == "openai" or (wanted == "auto" and (openai_client is not None or clean_openai)):
+            if self._openai_client is None and clean_openai:
+                from openai import AsyncOpenAI
+
+                self._openai_client = AsyncOpenAI(api_key=clean_openai)
+            if self._openai_client is not None:
+                self._provider = "openai"
 
     @property
     def is_configured(self) -> bool:

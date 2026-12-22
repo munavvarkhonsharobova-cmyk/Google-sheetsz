@@ -66,7 +66,7 @@ class Settings(BaseSettings):
     openai_model: str = Field(default="gpt-4o-mini", alias="OPENAI_MODEL")
     openai_transcribe_model: str = Field(default="whisper-1", alias="OPENAI_TRANSCRIBE_MODEL")
     gemini_api_key: SecretStr | None = Field(default=None, alias="GEMINI_API_KEY")
-    gemini_model: str = Field(default="gemini-4-hydrogen", alias="GEMINI_MODEL")
+    gemini_model: str = Field(default="gemini-3.5-flash-lite", alias="GEMINI_MODEL")
     ai_group_auto_save: bool = Field(default=True, alias="AI_GROUP_AUTO_SAVE")
     ai_group_sheet_title: str = Field(default="Telegram Tahlil", alias="AI_GROUP_SHEET_TITLE")
 
@@ -123,7 +123,8 @@ class Settings(BaseSettings):
                 info = json.loads(raw)
             except json.JSONDecodeError:
                 try:
-                    decoded = base64.b64decode(raw).decode("utf-8")
+                    compact_b64 = "".join(raw.split())
+                    decoded = base64.b64decode(compact_b64).decode("utf-8")
                     info = json.loads(decoded)
                 except (binascii.Error, UnicodeDecodeError, json.JSONDecodeError) as exc:
                     raise ValueError(

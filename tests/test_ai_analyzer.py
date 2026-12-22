@@ -208,4 +208,4 @@ async def test_gemini_fallback_backend() -> None:
         headers=["Ism", "Summa", "To'lov turi"],
     )
     assert res.rows[1] == ["Vali", "200000", ""]
-    assert fake_gemini.interactions.last_kwargs["model"] == "gemini-4-hydrogen"
+    assert fake_gemini.interactions.last_kwargs["model"] == "gemini-3.5-flash-lite"
