@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sheets-telegram-bot"
+version = "1.0.0"
+description = "Universal Google Sheets CRUD Telegram Bot with Admin Panel (aiogram 3 + gspread-asyncio)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiogram>=3.15.0,<4.0.0",
+    "gspread>=6.0.0,<7.0.0",
+    "gspread-asyncio>=2.0.0,<3.0.0",
+    "google-auth>=2.35.0,<3.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "aiosqlite>=0.20.0,<1.0.0",
+    "openpyxl>=3.1.5,<4.0.0",
+    "openai>=1.68.0,<3.0.0",
+    "google-genai>=3.8.0,<4.0.0",
+    "python-dotenv>=1.0.1,<2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["bot*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
